@@ -1,0 +1,38 @@
+@use 'mixins' as *;
+
+main {
+    font-family: Rooster, sans-serif !important;
+}
+
+
+.example {
+    background-image: url("https://www.howdens.com/-/media/Images/HWS/_h1/QUARTZ_HERO_Dx2.jpg");
+}
+
+img {
+    @include res-img(1600, 400);
+}
+
+.hello {
+    @include h-btn();
+    @include res(s-desk) {
+        color: green;
+    }
+    @include res(tablet) {
+        color: pink;
+    }
+    @include res(mobile) {
+        color: red;
+    }
+    .world {
+        color: red;
+        columns: 3;
+        .test {
+            &__example {
+                color: red;
+                color: blue;
+            }
+        }
+    }
+}
+
