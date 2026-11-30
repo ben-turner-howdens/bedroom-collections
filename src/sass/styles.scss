@@ -1,38 +1,284 @@
+@use 'sass:math';
 @use 'mixins' as *;
 
-main {
-    font-family: Rooster, sans-serif !important;
+$section-max: 1600px;
+$section-gutter: 30px;
+$grid-gap: 30px;
+
+$most-popular-bg: #0f4159;
+$best-value-bg: #793331;
+
+.bedroom-collections {
+    @include font($color: $h-navy, $font-size: 16px, $font-weight: 400, $line-height: 1.5);
+    background-color: #fff;
+    margin: 0;
 }
 
+.bedroom-section {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
 
-.example {
-    background-image: url("https://www.howdens.com/-/media/Images/HWS/_h1/QUARTZ_HERO_Dx2.jpg");
-}
+    &__intro {
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        padding: 25px $section-gutter 40px;
+        height: 275px;
+        text-align: center;
+        width: 100%;
 
-img {
-    @include res-img(1600, 400);
-}
+        @include res(mobile) {
+            padding-top: 10px;
+        }
+    }
 
-.hello {
-    @include h-btn();
-    @include res(s-desk) {
-        color: green;
+    &__intro-inner {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: $section-max;
+        width: 100%;
     }
-    @include res(tablet) {
-        color: pink;
+
+    &__title {
+        @include font($color: #fff, $font-size: 40px, $font-weight: 300, $font-family: Rooster, $line-height: math.div(51, 40));
+        margin: 0 0 14px;
+
+        @include res(mobile) {
+            font-size: 25px;
+            line-height: 51px;
+            margin-bottom: 0;
+        }
     }
-    @include res(mobile) {
-        color: red;
+
+    &__copy {
+        @include font($color: #fff, $font-size: 15px, $font-weight: 400, $line-height: math.div(25, 16));
+        margin: 0;
+        max-width: 1280px;
+
+        @include res(mobile) {
+            font-size: 13px;
+            line-height: 20px;
+        }
     }
-    .world {
-        color: red;
-        columns: 3;
-        .test {
-            &__example {
-                color: red;
-                color: blue;
+
+    &__body {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        margin: -130px auto 0;
+        max-width: $section-max;
+        padding: 0 $section-gutter 50px;
+        position: relative;
+        width: 100%;
+        z-index: 1;
+
+        @include res(tablet) {
+            padding: 0 24px 50px;
+        }
+
+        @include res(mobile) {
+            padding: 0 16px 50px;
+            margin-top: -150px;
+        }
+    }
+
+    &__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin: 0 0 35px;
+        padding: 0;
+        row-gap: 40px;
+        column-gap: 30px;
+        width: 100%;
+
+        @include res(tablet) {
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .bedroom-card {
+            box-sizing: border-box;
+        }
+
+        &--six {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            .bedroom-card {
+                width: 100%;
+            }
+
+            @include res(mobile) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        &--one {
+            display: grid;
+            grid-template-columns: minmax(0, 1016px);
+            justify-content: center;
+
+            .bedroom-card {
+                width: 100%;
+            }
+        }
+    }
+
+    &__cta {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    &__button {
+        @include h-btn($width: auto);
+        align-items: center;
+        box-sizing: border-box;
+        display: inline-flex;
+        justify-content: center;
+        min-width: 330px;
+        white-space: nowrap;
+
+        @include res(mobile) {
+            min-width: 0;
+            width: 100%;
+        }
+    }
+
+    &--most-popular {
+        .bedroom-section__intro {
+            background-color: $most-popular-bg;
+        }
+
+        .bedroom-section__body {
+            padding-bottom: 90px;
+
+            @include res(mobile) {
+                margin-top: -150px;
+            }
+        }
+
+        .bedroom-section__button {
+            background-color: $most-popular-bg;
+            color: #fff;
+            transition: ease all 0.2s;
+
+            &:hover {
+                background-color: #082c3e;
+            }
+        }
+    }
+
+    &--best-value {
+        .bedroom-section__intro {
+            background-color: $best-value-bg;
+        }
+
+        .bedroom-section__title {
+            margin-top: 30px;
+            font-weight: 600;
+        }
+
+        .bedroom-section__body {
+            margin-top: -100px;
+
+            @include res(mobile) {
+                margin-top: -120px;
+            }
+        }
+
+        .bedroom-card__title {
+            font-weight: 600;
+        }
+
+        .bedroom-section__button {
+            background-color: $best-value-bg;
+            color: #fff;
+            transition: ease all 0.2s;
+
+            &:hover {
+                background-color: #552322;
             }
         }
     }
 }
 
+.bedroom-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    &__link {
+        color: inherit;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            .bedroom-card__image {
+                transform: scale(1.04);
+            }
+
+            .bedroom-card__title {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__media {
+        margin: 0 0 20px;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+    }
+
+    &__image {
+        @include res-img(493, 370);
+        display: block;
+        object-fit: cover;
+        transform: scale(1);
+        transition: transform 0.35s ease;
+
+        &--featured {
+            @include res-img(1016, 572);
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+
+    &__title {
+        @include font($color: $h-navy, $font-size: 28px, $font-weight: 300, $line-height: 40px);
+        margin: 0 0 4px;
+
+        @include res(tablet) {
+            font-size: 23px;
+            line-height: 32px;
+        }
+    }
+
+    &__copy {
+        @include font($color: $h-navy, $font-size: 15px, $font-weight: 400, $line-height: 25px);
+        margin: 0;
+
+        @include res(tablet) {
+            font-size: 13px;
+            line-height: 20px;
+        }
+    }
+}
