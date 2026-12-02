@@ -10,7 +10,7 @@ $best-value-bg: #793331;
 
 .bedroom-collections {
     @include font($color: $h-navy, $font-size: 16px, $font-weight: 400, $line-height: 1.5);
-    background-color: #fff;
+    background-color: #f6f6f6;
     margin: 0;
 }
 
@@ -70,7 +70,7 @@ $best-value-bg: #793331;
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        margin: -130px auto 0;
+        margin: -135px auto 0;
         max-width: $section-max;
         padding: 0 $section-gutter 50px;
         position: relative;
@@ -91,10 +91,9 @@ $best-value-bg: #793331;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        margin: 0 0 35px;
+        margin: 0 0 15px;
         padding: 0;
-        row-gap: 40px;
-        column-gap: 30px;
+        gap: 30px;
         width: 100%;
 
         @include res(tablet) {
@@ -156,14 +155,6 @@ $best-value-bg: #793331;
             background-color: $most-popular-bg;
         }
 
-        .bedroom-section__body {
-            padding-bottom: 90px;
-
-            @include res(mobile) {
-                margin-top: -150px;
-            }
-        }
-
         .bedroom-section__button {
             background-color: $most-popular-bg;
             color: #fff;
@@ -181,20 +172,15 @@ $best-value-bg: #793331;
         }
 
         .bedroom-section__title {
-            margin-top: 30px;
             font-weight: 600;
-        }
-
-        .bedroom-section__body {
-            margin-top: -100px;
-
-            @include res(mobile) {
-                margin-top: -120px;
-            }
         }
 
         .bedroom-card__title {
             font-weight: 600;
+        }
+
+        .bedroom-card__copy {
+            margin: 5px 0 15px;
         }
 
         .bedroom-section__button {
