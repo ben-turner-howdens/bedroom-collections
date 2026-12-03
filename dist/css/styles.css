@@ -1,3 +1,17 @@
+.background-container {
+  background: #f6f6f6 !important;
+}
+
+.seo-header {
+  background: #f6f6f6;
+}
+.seo-header .seo-copy__heading {
+  margin-top: 15px;
+}
+.seo-header .seo-copy a {
+  color: inherit;
+}
+
 .bedroom-collections {
   color: #243036;
   font-family: Rooster;
