@@ -9,6 +9,20 @@
   margin: 0;
 }
 
+.background-container {
+  background: #f6f6f6 !important;
+}
+
+.seo-header {
+  background: #f6f6f6;
+}
+.seo-header .seo-copy__heading {
+  margin-top: 15px;
+}
+.seo-header .seo-copy a {
+  color: inherit;
+}
+
 .bedroom-section {
   display: flex;
   flex-direction: column;
